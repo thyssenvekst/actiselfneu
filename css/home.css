@@ -338,3 +338,25 @@
 .x-panel:nth-child(4) > img { object-position: 50% 45% !important; }
 /* App-Store-Badge: weiße Ecken abschneiden, damit der Button auf dunklem Grund sauber rund wirkt */
 .x-store img { border-radius: 8px; clip-path: inset(1px round 8px); }
+/* v28.27: App-Tour – Screenshots wechseln beim Scrollen (Desktop und Handy) */
+.x-tour { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 7vw, 120px); }
+.x-tour-stage { position: sticky; top: calc(var(--head-h) + 5vh); align-self: start; height: min(80vh, 760px); display: grid; place-items: center; }
+.x-tour-stage > .sp { position: absolute; width: 130%; left: -15%; color: var(--ink); opacity: .22; pointer-events: none; }
+.x-tour-stage .x-shot { position: relative; height: 100%; aspect-ratio: 829 / 1800; }
+.x-tour-stage .x-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .55s var(--ease); }
+.x-tour-stage .x-shot img.on { opacity: 1; }
+.x-tour-steps { list-style: none; }
+.x-tour-step { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; border-top: 1px solid var(--line); padding: 40px 0; }
+.js .x-tour-step { opacity: .28; transition: opacity .5s var(--ease); }
+.js .x-tour-step.on { opacity: 1; }
+.x-tour-step .n { font: 600 .85rem/1 var(--f); color: var(--acc); letter-spacing: .04em; margin-bottom: 18px; }
+.x-tour-step h3 { font: 600 clamp(1.9rem, 3.2vw, 2.8rem)/1.02 var(--fh); letter-spacing: -.04em; color: var(--ink); margin-bottom: 14px; }
+.x-tour-step p { font-size: 1.1rem; max-width: 28rem; }
+@media (prefers-reduced-motion: reduce) { .x-tour-stage .x-shot img, .js .x-tour-step { transition: none; } }
+@media (max-width: 1020px) {
+  .x-tour { grid-template-columns: minmax(0, 1fr); }
+  .x-tour-stage { top: calc(var(--head-h) + 8px); height: 54vh; z-index: 2; background: #fff; padding: 12px 0; }
+  .x-tour-stage > .sp { width: 110%; left: -5%; }
+  .x-tour-step { min-height: 60vh; justify-content: flex-start; padding: 28px 0 0; }
+  .x-tour-step h3 { font-size: 1.7rem; }
+}

@@ -32,3 +32,21 @@
   }, { threshold: .15 });
   d.forEach(function (e) { io.observe(e); });
 })();
+/* App-Tour: der Schritt im Blick wechselt den Screenshot (Desktop und Handy) */
+(function () {
+  var stage = document.querySelector('.x-tour-stage');
+  var steps = document.querySelectorAll('.x-tour-step');
+  if (!stage || !steps.length || !('IntersectionObserver' in window)) { steps.forEach(function (s) { s.classList.add('on'); }); return; }
+  var shots = stage.querySelectorAll('.x-shot img');
+  var set = function (s) {
+    var i = +s.dataset.i;
+    steps.forEach(function (x) { x.classList.toggle('on', x === s); });
+    shots.forEach(function (img, k) { img.classList.toggle('on', k === i); });
+  };
+  set(steps[0]);
+  var mobile = window.matchMedia('(max-width: 1020px)').matches;
+  var io = new IntersectionObserver(function (en) {
+    en.forEach(function (e) { if (e.isIntersecting) set(e.target); });
+  }, { rootMargin: mobile ? '-62% 0px -30% 0px' : '-45% 0px -45% 0px' });
+  steps.forEach(function (s) { io.observe(s); });
+})();
