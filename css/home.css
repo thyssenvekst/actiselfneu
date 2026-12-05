@@ -360,3 +360,4 @@
   .x-tour-step { min-height: 60vh; justify-content: flex-start; padding: 28px 0 0; }
   .x-tour-step h3 { font-size: 1.7rem; }
 }
+.x-read { grid-template-columns: minmax(0, 1fr); } .x-read > div { max-width: 40rem; } .x-fine { font: .82rem/1.5 var(--f); color: var(--muted); margin-top: 18px; }
