@@ -1,6 +1,6 @@
-/* actiself – Stylesheet. Schriften: Mulish & Montserrat (SIL OFL, selbst gehostet) */
-@font-face { font-family: "Mulish"; src: url("../fonts/mulish.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
-@font-face { font-family: "Montserrat"; src: url("../fonts/montserrat.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* actiself – Stylesheet. Schriften: Source Serif 4 & Schibsted Grotesk (SIL OFL, selbst gehostet) */
+@font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("../fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
 
 :root {
   --navy: #13214a;
@@ -392,3 +392,131 @@ button.btn.btn-ghost { border: 1.5px solid var(--line); }
 .prose .topics4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 40px; }
 .prose .topic-dlg h3 { margin-top: 0; }
 @media (max-width: 560px) { .prose .topics4 { grid-template-columns: 1fr; } }
+
+/* ===== v25 Markenwelt: Papier, Tinte, Sonne – gilt für alle Seiten ===== */
+:root {
+  --navy: #0f1b3d; --text: #2a3249; --muted: #5d6479;
+  --blue-ink: #2a5fd8; --tint: #f1ebe1; --tint-2: #e9e1d3; --line: #e2dacb;
+  --paper: #f8f4ed; --sun: #ffbf3c; --coral: #ff7a59; --leaf: #2fae86; --night: #6a5fe0;
+  --r: 18px;
+}
+body { background: var(--paper); }
+h1, h2, h3 { letter-spacing: -.025em; }
+.site-header { background: var(--paper); border-bottom-color: transparent; transition: border-color .2s; }
+.site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--line); }
+.btn { background: var(--navy); }
+.btn:hover { background: var(--blue-ink); }
+.kicker { color: var(--coral); letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; font-weight: 800; }
+.page-head { position: relative; overflow: hidden; background: var(--tint); }
+.page-head::after { content: ""; position: absolute; width: clamp(220px, 30vw, 420px); aspect-ratio: 1; right: -6%; top: -40%; border-radius: 50%; background: var(--sun); opacity: .9; z-index: 0; pointer-events: none; }
+.page-head > * { position: relative; z-index: 1; }
+.page-title { font-weight: 800; letter-spacing: -.035em; }
+.band-tint { background: var(--tint); }
+.site-footer { background: var(--navy); }
+.footer-mark::before { content: ""; display: inline-block; width: .62em; height: .62em; border-radius: 50%; background: var(--sun); margin-right: .35em; vertical-align: .02em; }
+::selection { background: var(--sun); color: var(--navy); }
+.page-figure img { border-radius: 24px 220px 24px 24px; }
+.tglyph { width: 88px !important; height: 88px !important; border-radius: 50%; background: var(--tc); display: grid !important; place-items: center; margin-bottom: 16px; }
+.tglyph svg { width: 50px; height: 50px; fill: none; stroke: var(--navy); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.tglyph[data-t="schlaf"] svg { stroke: #fff; }
+
+/* ===== v26 Editorial: Newsreader + Hanken Grotesk ===== */
+:root { --f: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; --fh: "Newsreader", Georgia, "Times New Roman", serif;
+  --navy: #0e1633; --paper: #f4efe6; --tint: #ebe4d7; --line: #ddd4c3; --sun: #ffb938; --coral: #ff6b4a; }
+body { font-size: 1.0625rem; }
+h1, h2, h3, h4 { font-weight: 500; letter-spacing: -.02em; font-optical-sizing: auto; }
+h1 em, h2 em, h3 em { font-style: italic; font-weight: 400; }
+.page-title { font-weight: 400; letter-spacing: -.03em; line-height: 1.02; }
+.page-head::after { background: var(--sun); }
+.footer-mark { font-weight: 500; font-style: italic; }
+.btn { font-family: var(--f); letter-spacing: .01em; }
+.kicker { font-family: var(--f); }
+
+/* ===== v27 Markensystem: actiself-Blau, Tinte, Tageslicht-Gelb (nur Fortschritt), Tagesstriche ===== */
+:root { --fh: "Schibsted Grotesk", "Hanken Grotesk", system-ui, sans-serif;
+  --blue: #2c66ec; --brand: #4a8bff; --navy: #0a1638; --text: #27314d; --muted: #56607a;
+  --paper: #f5f7fb; --tint: #e7eefc; --tint-2: #dbe5fb; --line: #d6deef; --sun: #ffd84d; --blue-ink: #2c66ec; --coral: #2c66ec; --r: 6px; --head-h: 64px;
+  --ticks: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 10px); }
+body { background: var(--paper); }
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -.03em; }
+h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: var(--blue); }
+.page-title { font-weight: 800; letter-spacing: -.045em; line-height: .98; }
+.page-head { background: var(--tint); }
+.page-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: auto; width: auto; height: 18px; aspect-ratio: auto; border-radius: 0; opacity: .5; background: repeating-linear-gradient(90deg, var(--blue) 0 2px, transparent 2px 12px); }
+.page-figure img { border-radius: 4px; }
+.footer-mark { font-style: normal; font-weight: 800; }
+.footer-mark::before { border-radius: 1px; width: 3px; height: .9em; background: var(--sun); vertical-align: -.1em; }
+.btn { border-radius: 6px; background: var(--navy); }
+.btn:hover { background: var(--blue); }
+.kicker { color: var(--blue); }
+::selection { background: var(--sun); color: var(--navy); }
+/* Header: schlank, klare Priorität */
+.site-header { background: rgba(245,247,251,.96); }
+.brand-logo { height: 26px; }
+.nav-link { border-radius: 4px; font-size: .92rem; padding: 8px 10px; }
+.nav-link:hover, .nav-link[aria-current="true"] { background: var(--tint); }
+.nav-item:nth-last-child(2) .nav-link { color: inherit; font-weight: inherit; }
+.nav-sec .nav-link { font-size: .8rem; font-weight: 500; color: var(--muted); padding: 8px 7px; }
+.nav-sec1 { margin-left: 14px; padding-left: 14px; border-left: 1px solid var(--line); }
+.nav-item.nav-cta .nav-link { background: var(--blue); color: #fff; border-radius: 6px; padding: 9px 16px; margin-left: 12px; }
+.nav-item.nav-cta .nav-link:hover { background: var(--navy); }
+@media (max-width: 1240px) { .nav-sec { display: none; } }
+@media (max-width: 1020px) {
+  .nav-sec { display: block; }
+  .nav-sec1 { margin: 20px 0 0; padding: 0; border-left: 0; }
+  .nav-sec .nav-link { font-size: 1rem; padding: 12px 4px; }
+  .nav-item.nav-cta .nav-link { border-radius: 6px; margin: 0; }
+}
+/* Bildsprache: Duotone in actiself-Blau */
+.duo { background: #a9c4ff; position: relative; overflow: hidden; }
+.duo img { mix-blend-mode: multiply; filter: grayscale(1) contrast(1.12) brightness(1.06); }
+.duo { background: var(--blue); }
+.duo img { mix-blend-mode: luminosity; filter: contrast(1.08); opacity: .92; }
+
+/* ===== v28 Journal: Weiß, Tinte, actiself-Blau nur mit Bedeutung; Schibsted Grotesk + Source Serif 4 ===== */
+:root { --f: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; --fh: "Schibsted Grotesk", system-ui, sans-serif; --fs: "Source Serif 4", Georgia, serif;
+  --navy: #14161b; --text: #2a2d33; --muted: #676b73; --blue: #2f6cf0; --blue-ink: #2f6cf0; --brand: #4a8bff;
+  --paper: #ffffff; --tint: #f2f3f5; --tint-2: #e9ebee; --line: #dcdee3; --sun: #2f6cf0; --coral: #2f6cf0; --r: 2px; --head-h: 64px; }
+body { background: #fff; font-family: var(--fs); font-size: 1.125rem; line-height: 1.62; color: var(--text); font-optical-sizing: auto; }
+h1, h2, h3, h4 { font-family: var(--fh); font-weight: 700; letter-spacing: -.025em; color: var(--navy); }
+.site-header, .site-footer, .btn, .kicker, .main-nav, .lang-switch, .menu-btn, .toc, .label, .faq summary, .page-lead, .caption, table { font-family: var(--f); }
+.site-header { background: #fff; }
+.site-header::after { background: var(--navy); opacity: .9; }
+.page-head { background: #fff; border-bottom: 1px solid var(--navy); }
+.page-head::after { display: none; }
+.page-title { font-weight: 700; letter-spacing: -.04em; }
+.page-figure img { border-radius: 0; }
+.kicker { color: var(--muted); letter-spacing: .06em; }
+.btn { background: var(--navy); border-radius: 2px; font-weight: 600; }
+.btn:hover { background: var(--blue); }
+.nav-link, .nav-link:hover, .nav-link[aria-current="true"] { border-radius: 0; background: none; }
+.nav-link:hover { color: var(--blue); }
+.nav-link[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--navy); }
+.nav-item.nav-cta .nav-link { background: none; color: var(--blue); border-radius: 0; box-shadow: inset 0 -2px 0 var(--blue); padding: 8px 2px; margin-left: 18px; }
+.nav-item.nav-cta .nav-link:hover { background: none; color: var(--navy); box-shadow: inset 0 -2px 0 var(--navy); }
+.duo { background: none; }
+.duo img { mix-blend-mode: normal; filter: none; opacity: 1; }
+.footer-mark::before { display: none; }
+.site-footer { background: var(--navy); }
+::selection { background: #d8e4ff; color: var(--navy); }
+
+/* ===== v28 Unterseiten: Bausteine an die Startseite angleichen (Haarlinien statt Karten, eckige Bilder) ===== */
+.page-head { padding: clamp(48px, 7vw, 104px) 0 clamp(40px, 6vw, 80px); }
+.page-head .kicker { display: flex; align-items: center; gap: 10px; color: var(--muted); text-transform: none; letter-spacing: .04em; font-weight: 600; font-size: .78rem; }
+.page-head .kicker::before { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .7; }
+.page-title { font-size: clamp(2.6rem, 5.4vw, 4.6rem); font-weight: 600; letter-spacing: -.05em; line-height: .98; }
+.page-lead { font-size: clamp(1.05rem, 1.3vw, 1.2rem); color: var(--text); }
+.page-figure img { border-radius: 0; aspect-ratio: 4 / 3; }
+.prose h2 { font-weight: 600; letter-spacing: -.04em; }
+.toc-box, .note, .related, .card, .timeline > li { background: none !important; border-radius: 0 !important; box-shadow: none !important; }
+.toc-box { border-top: 1px solid var(--navy); padding: 14px 0 0 !important; }
+.note { border-left: 2px solid var(--blue); padding: 4px 0 4px 18px !important; }
+.timeline > li { border-top: 1px solid var(--navy); padding: 16px 0 0 !important; }
+.timeline .when { color: var(--blue); font-family: var(--fh); font-weight: 600; }
+.topics4 { gap: 2px !important; }
+.topics4 > * { background: none !important; border-radius: 0 !important; box-shadow: none !important; border: 0 !important; padding: 0 0 18px !important; text-align: left !important; }
+.topic-photo { display: block; width: 100% !important; height: auto !important; aspect-ratio: 4 / 3; object-fit: cover; margin: 0 0 14px !important; border-radius: 0; }
+.topic-t { font-family: var(--fh); font-weight: 600; letter-spacing: -.02em; }
+.topic-dlg, .lang-switch ul { border-radius: 4px; }
+.band-dark { border-radius: 0; }
+.footer-neo { border-radius: 0; }
