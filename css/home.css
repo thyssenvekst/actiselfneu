@@ -336,3 +336,5 @@
 .x-panel:nth-child(4) > img { object-position: 40% 40% !important; }
 .x-panel:nth-child(4) > img { object-position: 50% 30% !important; }
 .x-panel:nth-child(4) > img { object-position: 50% 45% !important; }
+/* App-Store-Badge: weiße Ecken abschneiden, damit der Button auf dunklem Grund sauber rund wirkt */
+.x-store img { border-radius: 8px; clip-path: inset(1px round 8px); }

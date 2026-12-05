@@ -520,3 +520,4 @@ h1, h2, h3, h4 { font-family: var(--fh); font-weight: 700; letter-spacing: -.025
 .topic-dlg, .lang-switch ul { border-radius: 4px; }
 .band-dark { border-radius: 0; }
 .footer-neo { border-radius: 0; }
+.store-badge img, a[href*="apps.apple.com"] img { border-radius: 8px; clip-path: inset(1px round 8px); }
